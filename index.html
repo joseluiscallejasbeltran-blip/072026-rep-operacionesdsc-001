@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Gestión de Registros Excel</title>
+
+  <!-- Import map for esm.sh -->
+  <script type="importmap">
+  {
+    "imports": {
+      "xlsx": "https://esm.sh/xlsx@0.18.5",
+      "jspdf": "https://esm.sh/jspdf@2.5.1",
+      "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.5.28"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Splash screen -->
+  <div id="splash" aria-hidden="false">
+    <div class="splash-panel">
+      <div class="splash-logo-wrap" aria-hidden="true">
+        <img src="/LOGO DSC MARCA REGISTRADA.png" alt="Logo Distribuciones Santa Cruz" class="splash-logo" />
+      </div>
+      <div class="splash-text">iniciando aplicación <span class="splash-dots" aria-hidden="true"><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></span></div>
+    </div>
+  </div>
+
+  <div id="app">
+    <div class="toolbar">
+      <label class="file-label">
+        Cargar .xlsx
+        <input id="fileInput" type="file" accept=".xlsx" />
+      </label>
+
+      <div class="controls">
+        <select id="statusFilter">
+          <option value="__all">Todos los choferes</option>
+        </select>
+        <button id="exportPdfBtn" class="export-btn" title="Exportar PDF">Exportar PDF</button>
+        <button id="exportExcelBtn" class="export-btn" title="Exportar Excel">Exportar Excel</button>
+        <button id="assignDriverBtn" class="export-btn" title="Asignar chofer">Asignar chofer</button>
+      </div>
+
+      <!-- Assign Driver Modal -->
+      <div id="assignModal" class="modal" aria-hidden="true" role="dialog" aria-label="Asignar chofer">
+        <div class="modal-backdrop" data-close="true"></div>
+        <div class="modal-panel" role="document">
+          <header class="modal-header">
+            <h3>Asignar chofer a folios</h3>
+            <button class="modal-close" data-close="true" aria-label="Cerrar">✕</button>
+          </header>
+          <div class="modal-body">
+            <label class="field" style="position:relative;">
+              Buscar folio:
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input id="folioSearch" type="text" placeholder="Escribe folio y presiona Enter" />
+                <span id="folioMatchIcon" aria-hidden="true" style="display:none;font-weight:800;font-size:16px;line-height:1;"></span>
+              </div>
+            </label>
+
+            <div class="chosen-wrap">
+              <div id="chosenList" class="chosen-list" aria-live="polite"></div>
+            </div>
+
+            <label class="field">
+              Nombre del chofer:
+              <input id="manualDriverName" type="text" placeholder="Nombre del chofer..." />
+            </label>
+
+            <div class="modal-actions">
+              <button id="applyAssignBtn" class="export-btn">Asignar</button>
+              <button class="btn-secondary" data-close="true">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info">
+        <div id="count">Registros: 0</div>
+        <div id="message" class="message"></div>
+      </div>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="Tabla de registros">
+      <table id="dataTable" class="table">
+        <thead>
+          <tr>
+            <th data-col="a">
+              <div class="col-header">
+                <span class="col-title">Folio / ID</span>
+                <span class="col-actions">
+                  <button class="sort-btn" aria-label="Ordenar Folio">↕</button>
+                  <button class="filter-btn" aria-label="Filtrar Folio">▾</button>
+                </span>
+              </div>
+            </th>
+            <th data-col="b">
+              <div class="col-header">
+                <span class="col-title">Cliente / Nombre</span>
+                <span class="col-actions">
+                  <button class="sort-btn" aria-label="Ordenar Cliente">↕</button>
+                  <button class="filter-btn" aria-label="Filtrar Cliente">▾</button>
+                </span>
+              </div>
+            </th>
+            <th data-col="n">
+              <div class="col-header">
+                <span class="col-title">Chofer</span>
+                <span class="col-actions">
+                  <button class="sort-btn" aria-label="Ordenar Chofer">↕</button>
+                  <button class="filter-btn" aria-label="Filtrar Chofer">▾</button>
+                </span>
+              </div>
+            </th>
+            <th data-col="m">
+              <div class="col-header">
+                <span class="col-title">Hora captura</span>
+                <span class="col-actions">
+                  <button class="sort-btn" aria-label="Ordenar Hora">↕</button>
+                  <button class="filter-btn" aria-label="Filtrar Hora">▾</button>
+                </span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Rows inserted here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
